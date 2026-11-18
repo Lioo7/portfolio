@@ -72,6 +72,13 @@ a:hover {
   color: var(--color-primary-dark);
 }
 
+/* Links inside running text need more than color to stand out (WCAG 1.4.1) */
+.about-description a,
+.timeline-details a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* Layout */
 .container {
   width: 100%;
