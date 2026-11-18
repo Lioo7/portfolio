@@ -101,113 +101,50 @@
                     <span class="hamburger-line"></span>
                 </button>
                 <ul class="nav-menu">
-                    <li><a href="#about" class="nav-link">About</a></li>
                     <li><a href="#experience" class="nav-link">Experience</a></li>
                     <li><a href="#projects" class="nav-link">Projects</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
                     <li><a href="#contact" class="nav-link">Contact</a></li>
                 </ul>
             </div>
         </nav>
-        
+
+        <!-- Content synced with CV base-v1.4 (job-search: cv.md, article-digest.md). Never-claim rules: job-search/modes/_custom.md -->
         <div class="hero-content">
+            <img
+                class="hero-photo"
+                src="/public/images/profile-300.webp"
+                srcset="
+                    /public/images/profile-300.webp 300w,
+                    /public/images/profile-600.webp 600w"
+                sizes="112px"
+                alt="Lioz Akirav"
+                width="112"
+                height="112"
+            />
             <h1 class="hero-title">Lioz Akirav</h1>
             <p class="hero-subtitle">Software Engineer</p>
-            <p class="hero-tagline">Python backend engineer who designs, builds, tests and runs data-heavy systems end to end, from the SQL schema to the API and UI.</p>
+            <p class="hero-tagline">Python backend engineer who designs, builds, tests and runs data-heavy systems end to end, from the SQL schema to the API and UI. Builds LLM applications where the model generates and the code enforces.</p>
+            <p class="hero-proof">Main developer of a production research platform (84 surveys, about 3,900 respondents) and co-author of a paper presented at an AAMAS 2026 workshop.</p>
             <div class="hero-cta">
                 <a href="#projects" class="button button-primary">View My Projects</a>
                 <a href="#contact" class="button button-secondary">Get in Touch</a>
+            </div>
+            <div class="hero-social">
+                <a href="https://github.com/Lioo7" class="button button-outline" target="_blank" rel="noopener">
+                    <img src="/public/images/github.webp" alt="" width="20" height="20">
+                    GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/lioz-akirav" class="button button-outline" target="_blank" rel="noopener">
+                    <img src="/public/images/linkedin.webp" alt="" width="20" height="20">
+                    LinkedIn
+                </a>
             </div>
         </div>
     </header>
 
     <main id="main">
-        <!-- Content synced with CV base-v1.4 (job-search: cv.md, article-digest.md), 2026-11-18. Never-claim rules: job-search/modes/_custom.md -->
-        <section id="about" class="section">
-            <div class="container">
-              <h2 class="section-title">About Me</h2>
-
-              <div class="about-content">
-                <div class="profile-image-container">
-                    <img
-                        src="/public/images/profile.png"
-                        srcset="
-                            /public/images/profile-300.webp 300w,
-                            /public/images/profile-600.webp 600w,
-                            /public/images/profile.png 600w"
-                        sizes="(max-width: 600px) 300px, 600px"
-                        alt="Lioz Akirav"
-                        width="240"
-                        height="240"
-                    />
-                </div>
-
-                <div class="about-text">
-                  <p class="about-description">
-                    Python backend engineer who designs, builds, tests and runs data-heavy systems end to end, from the SQL schema to the API and UI.
-                    Main developer of a production research platform and co-author of a paper presented at an AAMAS 2026 workshop.
-                    Builds LLM applications where the model generates and the code enforces.
-                  </p>
-                  <p class="about-description">
-                    Football analytics writer (<a href="https://hazavit.co.il/author/liozakirav/" target="_blank" rel="noopener">hazavit.co.il</a>, <a href="https://medium.com/@lioz.akirav/the-pep-effect-leadership-lessons-from-a-top-football-manager-fa2326d2d8b1" target="_blank" rel="noopener">Medium</a>) and Maccabi Tel Aviv analysis podcast co-host, interviewing foreign coaches in English.
-                  </p>
-
-                  <div class="skills">
-                    <h2 class="section-title">Technical Skills</h2>
-                    <div class="skills-container">
-                      <div class="skills-grid">
-                        <div class="skill-category">
-                          <h4>Languages</h4>
-                          <ul class="skill-list">
-                            <li>Python</li>
-                            <li>SQL</li>
-                            <li>JavaScript/TypeScript</li>
-                            <li>Bash</li>
-                          </ul>
-                        </div>
-
-                        <div class="skill-category">
-                          <h4>Backend &amp; data</h4>
-                          <ul class="skill-list">
-                            <li>Flask</li>
-                            <li>FastAPI</li>
-                            <li>REST APIs</li>
-                            <li>pytest</li>
-                            <li>Locust</li>
-                            <li>pandas</li>
-                            <li>NumPy</li>
-                            <li>MySQL</li>
-                            <li>PostgreSQL</li>
-                            <li>MongoDB</li>
-                          </ul>
-                        </div>
-
-                        <div class="skill-category">
-                          <h4>Infrastructure &amp; tools</h4>
-                          <ul class="skill-list">
-                            <li>Docker</li>
-                            <li>GitHub Actions (CI/CD)</li>
-                            <li>Git</li>
-                            <li>GitHub</li>
-                            <li>Linux</li>
-                          </ul>
-                        </div>
-
-                        <div class="skill-category">
-                          <h4>AI</h4>
-                          <ul class="skill-list">
-                            <li>Claude Code</li>
-                            <li>Cursor (agentic development)</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section id="experience" class="section section-alt">
+        <section id="experience" class="section section-alt">
             <div class="container">
                 <h2 class="section-title">Experience</h2>
                 <div class="timeline">
@@ -221,7 +158,6 @@
                                 <li>Designed the MySQL schema and wrote all data access in raw SQL (no ORM), including complex analysis queries. Built an attention-check mechanism that kept 1,889 inattentive respondents (about 49%) out of the research data</li>
                                 <li>Designed and implemented pair-generation algorithms that test hypotheses about people's utility functions (L1, L2, Leontief and KL-divergence models, single-peaked and symmetry properties) as a Strategy pattern of 25+ strategies, and analyzed results with pandas, NumPy and matplotlib</li>
                                 <li>Co-authored a paper and presented it at the GAIW workshop, AAMAS 2026 (<a href="https://arxiv.org/abs/2510.24872" target="_blank" rel="noopener">arxiv.org/abs/2510.24872</a>)</li>
-                                <!-- [ASK LIOZ] The CV leaves the voting system unnamed and unlinked. Re-add the name "Equal Shares" and/or the link github.com/Lioo7/equal-shares (public fork) on the site? -->
                                 <li>Maintained a production voting system (FastAPI, React, PostgreSQL, Docker): fixed bugs, patched dependency vulnerabilities, deployed it</li>
                             </ul>
                         </div>
@@ -330,7 +266,6 @@
                     </article>
 
                     <!-- Malware Detection -->
-                    <!-- [ASK LIOZ] The old card's detail (polymorphic malware, maximum subgraph isomorphism, following research by Kim and Moon) isn't in article-digest.md, so it was cut to the digest wording. Add the detail to the digest if you want it back. -->
                     <article class="project-card">
                         <div class="project-content">
                             <h3 class="project-title">Malware-Detection</h3>
@@ -354,7 +289,19 @@
             </div>
         </section>
 
-        <section id="education" class="section section-alt">
+        <section id="skills" class="section section-alt">
+            <div class="container">
+                <h2 class="section-title">Skills</h2>
+                <dl class="skills-lines">
+                    <div><dt>Languages</dt><dd>Python, SQL, JavaScript/TypeScript, Bash</dd></div>
+                    <div><dt>Backend &amp; data</dt><dd>Flask, FastAPI, REST APIs, pytest, Locust, pandas, NumPy, MySQL, PostgreSQL, MongoDB</dd></div>
+                    <div><dt>Infrastructure &amp; tools</dt><dd>Docker, GitHub Actions (CI/CD), Git, GitHub, Linux</dd></div>
+                    <div><dt>AI</dt><dd>Claude Code, Cursor (agentic development)</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <section id="education" class="section">
             <div class="container">
                 <h2 class="section-title">Education &amp; Service</h2>
                 <div class="timeline">
@@ -386,37 +333,31 @@
                             <p class="timeline-meta">Hebrew (native), English (proficient)</p>
                         </div>
                     </article>
+                    <article class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h3>Writing &amp; media</h3>
+                            <p class="timeline-meta">Football analytics writer (<a href="https://hazavit.co.il/author/liozakirav/" target="_blank" rel="noopener">hazavit.co.il</a>, <a href="https://medium.com/@lioz.akirav/the-pep-effect-leadership-lessons-from-a-top-football-manager-fa2326d2d8b1" target="_blank" rel="noopener">Medium</a>) and Maccabi Tel Aviv analysis podcast co-host, interviewing foreign coaches in English</p>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <section id="contact" class="section">
+        <section id="contact" class="section section-alt">
             <div class="container">
                 <h2 class="section-title">Get in Touch</h2>
                 <div class="contact-container">
                     <div class="contact-info">
-                        <p>
-                            I'm always interested in connecting with fellow developers and exploring exciting projects. 
-                            Whether you have a collaboration idea or just want to say hi, feel free to reach out!
-                        </p>
+                        <p class="contact-lead">Open to Python backend and AI application roles in central Israel.</p>
                         <div class="social-links">
-                            <a href="https://github.com/Lioo7" 
-                               target="_blank" 
-                               rel="noopener" 
-                               class="social-link"
-                               aria-label="GitHub Profile">
-                                <img src="/public/images/github.webp" 
-                                     alt="" 
-                                     width="24" 
-                                     height="24"
-                                     loading="lazy">
-                                GitHub
+                            <a href="mailto:lioz.akirav@gmail.com" class="social-link">
+                                lioz.akirav@gmail.com
                             </a>
                             <a href="https://www.linkedin.com/in/lioz-akirav" 
                                target="_blank" 
                                rel="noopener"
-                               class="social-link"
-                               aria-label="LinkedIn Profile">
+                               class="social-link">
                                 <img src="/public/images/linkedin.webp" 
                                      alt="" 
                                      width="24" 
@@ -424,7 +365,19 @@
                                      loading="lazy">
                                 LinkedIn
                             </a>
+                            <a href="https://github.com/Lioo7" 
+                               target="_blank" 
+                               rel="noopener" 
+                               class="social-link">
+                                <img src="/public/images/github.webp" 
+                                     alt="" 
+                                     width="24" 
+                                     height="24"
+                                     loading="lazy">
+                                GitHub
+                            </a>
                         </div>
+                        <p>Or send a message:</p>
                     </div>
                     <form id="contact-form" 
                           class="contact-form" 
