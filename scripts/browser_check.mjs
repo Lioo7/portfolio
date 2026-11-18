@@ -1,4 +1,4 @@
-// Headless Chrome check: screenshots (desktop 1440, mobile 390, mobile dark) + console errors/exceptions/failed requests.
+// Headless Chrome check: screenshots (desktop 1440 and 1920, mobile 390, mobile dark) + console errors/exceptions/failed requests.
 // Usage: node scripts/browser_check.mjs <url> <outPrefix>   e.g. node scripts/browser_check.mjs http://localhost:8765/ /tmp/shots/after
 // Needs Google Chrome.app and Node 22+ (built-in WebSocket). Compare the issue list against main: only new entries matter.
 import { spawn } from 'node:child_process';
@@ -14,8 +14,8 @@ const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${port}
   '--no-first-run', '--no-default-browser-check', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-// Watchdog: never hang a run. Kill Chrome and fail after 90 s overall.
-const watchdog = setTimeout(() => { console.error('browser_check: timed out after 90 s'); chrome.kill(); process.exit(2); }, 90000);
+// Watchdog: never hang a run. Kill Chrome and fail after 120 s overall.
+const watchdog = setTimeout(() => { console.error('browser_check: timed out after 120 s'); chrome.kill(); process.exit(2); }, 120000);
 watchdog.unref();
 let targets;
 for (let i = 0; i < 50; i++) {
@@ -71,6 +71,7 @@ async function shot(name, width, height, mobile, scheme) {
 }
 
 await shot('desktop', 1440, 900, false, 'light');
+await shot('desktop-1920', 1920, 1080, false, 'light');
 await shot('mobile', 390, 844, true, 'light');
 await shot('dark', 390, 844, true, 'dark');
 console.log(JSON.stringify(report, null, 2));

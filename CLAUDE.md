@@ -27,7 +27,7 @@
   2. `bash scripts/check_links.sh`: needs the server running. LinkedIn 999 and Medium 403 are bot-blocking, not failures.
   3. `node scripts/browser_check.mjs http://localhost:8765/ <scratch>/after`: screenshots + console issues (Chrome.app, Node 22+). Expect 0 issues (the baseline since `site-polish-2026-11`).
   4. `npx -y htmlhint@1.1.4 --config .htmlhintrc index.html`
-- Optional: `npx -y lighthouse@12.8.2 http://localhost:8765/ --chrome-flags="--headless=new"` (set `CHROME_PATH` to Chrome.app). Baseline: mobile 93/100/100/100, desktop 98/100/100/100.
+- Optional: `npx -y lighthouse@12.8.2 http://localhost:8765/ --chrome-flags="--headless=new"` (set `CHROME_PATH` to Chrome.app). Baseline: mobile 91-95/100/100/100 (performance varies run to run, Google Fonts block first paint), desktop 98/100/100/100.
 - CI (`.github/workflows/ci.yml`) can't fail today (`|| true`), so don't rely on it.
 
 ## Style (same rules as the CV)

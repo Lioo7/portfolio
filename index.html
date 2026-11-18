@@ -92,7 +92,9 @@
         <div class="hero-content">
             <img
                 class="hero-photo"
-                src="/public/images/profile-256.webp"
+                src="/public/images/profile-128.webp"
+                srcset="/public/images/profile-128.webp 128w, /public/images/profile-256.webp 256w"
+                sizes="112px"
                 alt="Lioz Akirav"
                 width="112"
                 height="112"
@@ -100,20 +102,22 @@
             <h1 class="hero-title">Lioz Akirav</h1>
             <p class="hero-subtitle">Software Engineer</p>
             <p class="hero-tagline">Python backend engineer who designs, builds, tests and runs data-heavy systems end to end, from the SQL schema to the API and UI. Builds LLM applications where the model generates and the code enforces.</p>
-            <p class="hero-proof">Main developer of a production research platform (84 surveys, about 3,900 respondents) and co-author of a paper presented at an AAMAS 2026 workshop.</p>
+            <ul class="hero-stats">
+                <li>84 surveys · ~3,900 respondents</li>
+                <li>Paper at an AAMAS 2026 workshop</li>
+                <li>206 tests in CI</li>
+            </ul>
             <div class="hero-cta">
-                <a href="#projects" class="button button-primary">View My Projects</a>
-                <a href="#contact" class="button button-secondary">Get in Touch</a>
-            </div>
-            <div class="hero-social">
-                <a href="https://github.com/Lioo7" class="button button-outline" target="_blank" rel="noopener">
-                    <img src="/public/images/github.webp" srcset="/public/images/github.webp 1x, /public/images/github.png 2x" alt="" width="20" height="20">
-                    GitHub
-                </a>
-                <a href="https://www.linkedin.com/in/lioz-akirav" class="button button-outline" target="_blank" rel="noopener">
-                    <img src="/public/images/linkedin.webp" srcset="/public/images/linkedin.webp 1x, /public/images/linkedin.png 2x" alt="" width="20" height="20">
-                    LinkedIn
-                </a>
+                <a href="#projects" class="button button-primary">View my projects</a>
+                <a href="#contact" class="button button-secondary">Get in touch</a>
+                <span class="hero-icons">
+                    <a href="https://github.com/Lioo7" class="icon-link" target="_blank" rel="noopener" aria-label="GitHub">
+                        <img src="/public/images/github.webp" srcset="/public/images/github.webp 1x, /public/images/github.png 2x" alt="" width="24" height="24">
+                    </a>
+                    <a href="https://www.linkedin.com/in/lioz-akirav" class="icon-link" target="_blank" rel="noopener" aria-label="LinkedIn">
+                        <img src="/public/images/linkedin.webp" srcset="/public/images/linkedin.webp 1x, /public/images/linkedin.png 2x" alt="" width="24" height="24">
+                    </a>
+                </span>
             </div>
         </div>
     </header>
@@ -129,9 +133,9 @@
                             <h3>Software Engineer &amp; Researcher</h3>
                             <p class="timeline-meta">Ariel University | Israel | 2024 – 2026</p>
                             <ul class="timeline-details">
-                                <li>Main developer of a survey platform for participatory-budgeting research that ran 84 surveys with about 3,900 respondents in production: designed, built, tested and ran it (Python, Flask API, bilingual Hebrew/English UI, Docker, GitHub Actions CI/CD, pytest, Locust load testing)</li>
-                                <li>Designed the MySQL schema and wrote all data access in raw SQL (no ORM), including complex analysis queries. Built an attention-check mechanism that kept 1,889 inattentive respondents (about 49%) out of the research data</li>
-                                <li>Designed and implemented pair-generation algorithms that test hypotheses about people's utility functions (L1, L2, Leontief and KL-divergence models, single-peaked and symmetry properties) as a Strategy pattern of 25+ strategies, and analyzed results with pandas, NumPy and matplotlib</li>
+                                <li>Main developer of a survey platform for participatory-budgeting research that ran <strong>84 surveys</strong> with <strong>about 3,900</strong> respondents in production: designed, built, tested and ran it (Python, Flask API, bilingual Hebrew/English UI, Docker, GitHub Actions CI/CD, pytest, Locust load testing)</li>
+                                <li>Designed the MySQL schema and wrote all data access in raw SQL (no ORM), including complex analysis queries. Built an attention-check mechanism that kept <strong>1,889</strong> inattentive respondents (about 49%) out of the research data</li>
+                                <li>Designed and implemented pair-generation algorithms that test hypotheses about people's utility functions (L1, L2, Leontief and KL-divergence models, single-peaked and symmetry properties) as a Strategy pattern of <strong>25+</strong> strategies, and analyzed results with pandas, NumPy and matplotlib</li>
                                 <li>Co-authored a paper and presented it at the GAIW workshop, AAMAS 2026 (<a href="https://arxiv.org/abs/2510.24872" target="_blank" rel="noopener">arxiv.org/abs/2510.24872</a>)</li>
                                 <li>Maintained a production voting system (FastAPI, React, PostgreSQL, Docker): fixed bugs, patched dependency vulnerabilities, deployed it</li>
                             </ul>
@@ -173,8 +177,9 @@
                     <article class="project-card">
                         <div class="project-content">
                             <h3 class="project-title">Mi Im Mi (Who's With Whom)</h3>
+                            <p class="project-meta">2026 · Open source</p>
                             <p class="project-description">
-                                2026 | Open source. Coalition-compatibility tool for the 2026 Knesset elections that helps voters see where likely coalition partners agree or clash: 14 parties × 8 topics = 112 positions, each with a primary source, plus Banzhaf and Shapley-Shubik voting-power indices.
+                                Coalition-compatibility tool for the 2026 Knesset elections that helps voters see where likely coalition partners agree or clash: 14 parties × 8 topics = 112 positions, each with a primary source, plus Banzhaf and Shapley-Shubik voting-power indices.
                                 First version shipped in about a day and a half for election day, and since extended with a results mode, an English version and 206 tests in CI.
                             </p>
                             <div class="project-tech">
@@ -189,13 +194,13 @@
                                    class="button button-outline"
                                    target="_blank"
                                    rel="noopener">
-                                    Live Site
+                                    Live site
                                 </a>
                                 <a href="https://github.com/Lioo7/mi-im-mi"
                                    class="button button-outline"
                                    target="_blank"
                                    rel="noopener">
-                                    View Code
+                                    View code
                                 </a>
                             </div>
                         </div>
@@ -205,8 +210,9 @@
                     <article class="project-card">
                         <div class="project-content">
                             <h3 class="project-title">etf-quality-screen</h3>
+                            <p class="project-meta">2026</p>
                             <p class="project-description">
-                                2026. Python CLI for my own stock screening (Rule of 40, PEG, P/S and SBC filters). Pluggable yfinance / FMP / mock data providers, screening logic kept separate from network IO, and 193 pytest tests. Missing data is reported, never invented.
+                                Python CLI for my own stock screening (Rule of 40, PEG, P/S and SBC filters). Pluggable yfinance / FMP / mock data providers, screening logic kept separate from network IO, and 193 pytest tests. Missing data is reported, never invented.
                             </p>
                             <div class="project-tech">
                                 <span class="tech-tag">Python</span>
@@ -217,7 +223,7 @@
                                    class="button button-outline"
                                    target="_blank"
                                    rel="noopener">
-                                    View Code
+                                    View code
                                 </a>
                             </div>
                         </div>
@@ -227,8 +233,9 @@
                     <article class="project-card">
                         <div class="project-content">
                             <h3 class="project-title">Shakelach</h3>
+                            <p class="project-meta">2026 · Private repository</p>
                             <p class="project-description">
-                                2026. Hebrew RTL family smoothie PWA in production on Gemini structured JSON output. The model generates, the code enforces: schema validation, guard checks and a deterministic engine, plus daily spend caps and per-IP rate limiting.
+                                Hebrew RTL family smoothie PWA in production on Gemini structured JSON output. The model generates, the code enforces: schema validation, guard checks and a deterministic engine, plus daily spend caps and per-IP rate limiting.
                             </p>
                             <div class="project-tech">
                                 <span class="tech-tag">Next.js</span>
@@ -236,31 +243,10 @@
                                 <span class="tech-tag">Vercel</span>
                                 <span class="tech-tag">Gemini Flash-Lite</span>
                             </div>
-                            <p class="project-description">Private repository.</p>
-                        </div>
-                    </article>
-
-                    <!-- Malware Detection -->
-                    <article class="project-card">
-                        <div class="project-content">
-                            <h3 class="project-title">Malware-Detection</h3>
-                            <p class="project-description">
-                                Genetic algorithms on dependency graphs.
-                            </p>
-                            <div class="project-tech">
-                                <span class="tech-tag">Python</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://github.com/Lioo7/Malware-Detection"
-                                   class="button button-outline"
-                                   target="_blank"
-                                   rel="noopener">
-                                    View Code
-                                </a>
-                            </div>
                         </div>
                     </article>
                 </div>
+                <p class="projects-more"><a href="https://github.com/Lioo7" target="_blank" rel="noopener">More on GitHub →</a></p>
             </div>
         </section>
 
@@ -278,44 +264,14 @@
 
         <section id="education" class="section">
             <div class="container">
-                <h2 class="section-title">Education &amp; Service</h2>
-                <div class="timeline">
-                    <article class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <h3>B.Sc. Computer Science &amp; Mathematics</h3>
-                            <p class="timeline-meta">Ariel University | 2020 – 2023 | GPA 85.26</p>
-                        </div>
-                    </article>
-                    <article class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <h3>AWS Certified Cloud Practitioner</h3>
-                            <p class="timeline-meta">Dec 2023</p>
-                        </div>
-                    </article>
-                    <article class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <h3>Military &amp; National Service</h3>
-                            <p class="timeline-meta">Accepted to IDF Unit 8200 (2013) · National Service volunteer, Lady Davis Amal High School (2014 – 2016)</p>
-                        </div>
-                    </article>
-                    <article class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <h3>Languages</h3>
-                            <p class="timeline-meta">Hebrew (native), English (proficient)</p>
-                        </div>
-                    </article>
-                    <article class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <h3>Writing &amp; media</h3>
-                            <p class="timeline-meta">Football analytics writer (<a href="https://hazavit.co.il/author/liozakirav/" target="_blank" rel="noopener">hazavit.co.il</a>, <a href="https://medium.com/@lioz.akirav/the-pep-effect-leadership-lessons-from-a-top-football-manager-fa2326d2d8b1" target="_blank" rel="noopener">Medium</a>) and Maccabi Tel Aviv analysis podcast co-host, interviewing foreign coaches in English</p>
-                        </div>
-                    </article>
-                </div>
+                <h2 class="section-title">Education &amp; more</h2>
+                <dl class="skills-lines">
+                    <div><dt>Education</dt><dd>B.Sc. Computer Science &amp; Mathematics, Ariel University (2020 – 2023), GPA 85.26</dd></div>
+                    <div><dt>Certification</dt><dd>AWS Certified Cloud Practitioner (Dec 2023)</dd></div>
+                    <div><dt>Service</dt><dd>Accepted to IDF Unit 8200 (2013) · National Service volunteer, Lady Davis Amal High School (2014 – 2016)</dd></div>
+                    <div><dt>Languages</dt><dd>Hebrew (native), English (proficient)</dd></div>
+                    <div><dt>Writing &amp; media</dt><dd>Football analytics writer (<a href="https://hazavit.co.il/author/liozakirav/" target="_blank" rel="noopener">hazavit.co.il</a>, <a href="https://medium.com/@lioz.akirav/the-pep-effect-leadership-lessons-from-a-top-football-manager-fa2326d2d8b1" target="_blank" rel="noopener">Medium</a>) and Maccabi Tel Aviv analysis podcast co-host, interviewing foreign coaches in English</dd></div>
+                </dl>
             </div>
         </section>
 
@@ -354,7 +310,7 @@
                                 GitHub
                             </a>
                         </div>
-                        <p>Or send a message:</p>
+                        <p class="contact-or">Or send a message</p>
                     </div>
                     <form id="contact-form" 
                           class="contact-form" 

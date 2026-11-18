@@ -73,8 +73,8 @@ a:hover {
 }
 
 /* Links inside running text need more than color to stand out (WCAG 1.4.1) */
-.timeline-meta a,
-.timeline-details a {
+.timeline-details a,
+.skills-lines dd a {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -197,39 +197,54 @@ a:hover {
   border: 3px solid var(--color-primary);
 }
 
-.hero-proof {
-  font-size: 1.05rem;
-  font-weight: 500;
-  color: var(--color-text);
-  max-width: 640px;
-  margin: 0 auto;
-}
-
-.hero-social {
+/* Proof as compact stat chips (CV facts only) */
+.hero-stats {
   display: flex;
-  gap: var(--space-md);
+  flex-wrap: wrap;
   justify-content: center;
-  margin-top: var(--space-md);
+  gap: var(--space-sm);
+  list-style: none;
+  margin: var(--space-lg) 0 0;
 }
 
-.hero-social .button {
-  gap: var(--space-sm);
-  padding: var(--space-sm) var(--space-lg);
+.hero-stats li {
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
   background: var(--color-bg);
   color: var(--color-text);
-  border: 1px solid var(--color-border);
+  font-size: 0.9rem;
+  font-weight: 500;
 }
 
-.hero-social .button:hover {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
-}
-
+/* One CTA row: two buttons, then icon-only links */
 .hero-cta {
   display: flex;
-  gap: var(--space-md);
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
+  gap: var(--space-md);
   margin-top: var(--space-xl);
+}
+
+.hero-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  transition: background-color 0.2s;
+}
+
+.icon-link:hover {
+  background: var(--color-accent);
 }
 
 /* About Section Header */
@@ -263,6 +278,11 @@ a:hover {
 .skills-lines dd {
   margin: 0;
   color: var(--color-text);
+}
+
+.contact-or {
+  text-align: center;
+  color: var(--color-text-light);
 }
 
 .contact-lead {
@@ -322,6 +342,8 @@ a:hover {
 }
 
 .project-card {
+  display: flex;
+  flex-direction: column;
   background: var(--color-bg);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -336,14 +358,29 @@ a:hover {
 }
 
 .project-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   padding: var(--space-xl);
 }
 
 .project-title {
   font-size: 1.5rem;
-  margin-bottom: var(--space-md);
+  margin-bottom: var(--space-xs);
   color: var(--color-text);
   font-weight: 600;
+}
+
+.project-meta {
+  color: var(--color-text-light);
+  font-size: 0.875rem;
+  margin-bottom: var(--space-md);
+}
+
+.projects-more {
+  text-align: center;
+  margin-top: var(--space-xl);
+  font-weight: 500;
 }
 
 .project-description {
@@ -400,14 +437,17 @@ a:hover {
 }
 
 /* Project Links */
+/* Buttons pinned to the card bottom, labels on one line */
 .project-links {
-  margin-top: var(--space-xl);
+  margin-top: auto;
+  padding-top: var(--space-md);
   display: flex;
   gap: var(--space-md);
 }
 
 .project-links .button-outline {
-  width: 100%;
+  flex: 1;
+  white-space: nowrap;
   text-align: center;
   border: 1px solid var(--color-border);
   transition: all 0.2s ease;
@@ -498,6 +538,12 @@ label {
 }
 
 input,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
 textarea {
   width: 100%;
   padding: var(--space-md);
@@ -530,7 +576,7 @@ textarea {
   font-weight: 500;
   transition: all 0.2s;
   cursor: pointer;
-  border: none;
+  border: 1px solid transparent; /* same height with or without a visible border */
 }
 
 .button-primary {
@@ -556,7 +602,6 @@ textarea {
 .footer {
   background: var(--color-bg-alt);
   padding: var(--space-lg) 0;
-  margin-top: var(--space-3xl);
   border-top: 1px solid var(--color-border);
 }
 
@@ -673,20 +718,20 @@ textarea {
     font-size: 1rem;
   }
 
-  .hero-cta {
-    flex-direction: column;
-    width: 100%;
-    gap: var(--space-md);
+  .hero-cta .button {
+    flex: 1 1 140px;
+    width: auto;
+    white-space: nowrap;
   }
 
-  .hero-cta .button {
-    width: 100%;
+  .hero-icons {
+    flex-basis: 100%;
+    justify-content: center;
   }
 
 
 .footer {
   padding: var(--space-md) 0;
-  margin-top: var(--space-2xl);
 }
 
 .skills-lines div {
