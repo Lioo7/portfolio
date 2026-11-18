@@ -11,6 +11,29 @@ from http.server import HTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlparse
 
 
+def load_custom_headers(path='customHttp.yml'):
+    """Read key/value pairs from customHttp.yml (flat format only, no YAML dependency).
+
+    Keeps local runs honest: the CSP that production enforces is enforced here too.
+    """
+    headers, key = [], None
+    try:
+        with open(path, encoding='utf-8') as f:
+            for line in f:
+                line = line.strip()
+                if line.startswith('- key:'):
+                    key = line.split(':', 1)[1].strip().strip('\'"')
+                elif line.startswith('value:') and key:
+                    headers.append((key, line.split(':', 1)[1].strip().strip('\'"')))
+                    key = None
+    except FileNotFoundError:
+        print(f"warning: {path} not found, serving without custom headers")
+    return headers
+
+
+HEADERS = load_custom_headers()
+
+
 class CustomHTTPRequestHandler(SimpleHTTPRequestHandler):
     """Custom handler that serves 404.html for non-existent files."""
     
@@ -18,11 +41,9 @@ class CustomHTTPRequestHandler(SimpleHTTPRequestHandler):
         super().__init__(*args, directory=os.getcwd(), **kwargs)
     
     def end_headers(self):
-        # Add security headers
-        self.send_header('X-Content-Type-Options', 'nosniff')
-        self.send_header('X-Frame-Options', 'DENY')
-        self.send_header('X-XSS-Protection', '1; mode=block')
-        self.send_header('Referrer-Policy', 'strict-origin-when-cross-origin')
+        # Send the same headers Amplify sends in production (customHttp.yml)
+        for key, value in HEADERS:
+            self.send_header(key, value)
         super().end_headers()
     
     def do_GET(self):

@@ -16,26 +16,7 @@
     <meta property="og:image" content="https://www.lioz.dev/public/images/profile.png">
     <meta property="og:site_name" content="Lioz Akirav">
 
-    <!-- Security headers -->
-    <meta http-equiv="Content-Security-Policy" content="
-        default-src 'self';
-        script-src 'self';
-        style-src 'self' https://fonts.googleapis.com 'unsafe-inline';
-        font-src 'self' https://fonts.gstatic.com;
-        img-src 'self' data: https:;
-        connect-src 'self' https://formspree.io;
-        form-action 'self' https://formspree.io;
-        object-src 'none';
-        base-uri 'self';
-        block-all-mixed-content;
-        upgrade-insecure-requests;
-    ">
-
-    <!-- Additional security headers -->
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
-    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
-    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    <!-- Security headers (CSP, Permissions-Policy, frame-ancestors, etc.) are sent as HTTP headers from customHttp.yml -->
 
     <!-- Schema.org markup -->
     <script type="application/ld+json">
