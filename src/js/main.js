@@ -4,24 +4,25 @@ document.addEventListener('DOMContentLoaded', () => {
   const navToggle = document.querySelector('.nav-toggle');
   const navMenu = document.querySelector('.nav-menu');
   
-  // Handle mobile menu toggle with keyboard support
-  if (navToggle) {
-    // Click handler
-    const toggleMenu = () => {
-      navMenu.classList.toggle('active');
-      navToggle.setAttribute(
-        'aria-expanded',
-        navToggle.getAttribute('aria-expanded') === 'false' ? 'true' : 'false'
-      );
-    };
+  // Mobile menu: one source of truth for the open state, mirrored to aria-expanded
+  const setMenuOpen = (open) => {
+    if (!navToggle || !navMenu) return;
+    navMenu.classList.toggle('active', open);
+    navToggle.classList.toggle('active', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+  };
 
-    navToggle.addEventListener('click', toggleMenu);
-    
-    // Keyboard handler
-    navToggle.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        toggleMenu();
+  if (navToggle && navMenu) {
+    // A native <button> already handles Enter and Space as clicks
+    navToggle.addEventListener('click', () => {
+      setMenuOpen(!navMenu.classList.contains('active'));
+    });
+
+    // Escape closes the menu and returns focus to the toggle
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+        setMenuOpen(false);
+        navToggle.focus();
       }
     });
   }
@@ -37,10 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const targetElement = document.querySelector(targetId);
       if (targetElement) {
         // Close mobile menu if open
-        if (navMenu.classList.contains('active')) {
-          navMenu.classList.remove('active');
-          navToggle.setAttribute('aria-expanded', 'false');
-        }
+        setMenuOpen(false);
         
         targetElement.scrollIntoView({
           behavior: 'smooth',
