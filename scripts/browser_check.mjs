@@ -14,6 +14,9 @@ const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${port}
   '--no-first-run', '--no-default-browser-check', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Watchdog: never hang a run. Kill Chrome and fail after 90 s overall.
+const watchdog = setTimeout(() => { console.error('browser_check: timed out after 90 s'); chrome.kill(); process.exit(2); }, 90000);
+watchdog.unref();
 let targets;
 for (let i = 0; i < 50; i++) {
   try { targets = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); if (targets.length) break; } catch {}
@@ -28,7 +31,13 @@ ws.addEventListener('message', (m) => {
   if (msg.id && pending.has(msg.id)) { pending.get(msg.id)(msg); pending.delete(msg.id); }
   else if (msg.method) events.push(msg);
 });
-const send = (method, params = {}) => new Promise((r) => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
+// Each CDP call fails after 20 s instead of waiting forever.
+const send = (method, params = {}) => new Promise((resolve, reject) => {
+  const i = ++id;
+  const t = setTimeout(() => { pending.delete(i); reject(new Error(`CDP ${method} timed out`)); }, 20000);
+  pending.set(i, (msg) => { clearTimeout(t); resolve(msg); });
+  ws.send(JSON.stringify({ id: i, method, params }));
+});
 
 await send('Runtime.enable'); await send('Log.enable'); await send('Network.enable'); await send('Page.enable');
 
