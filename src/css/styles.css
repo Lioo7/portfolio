@@ -836,16 +836,18 @@ textarea {
 }
 
 /* Accessibility styles remain the same */
+/* Off-screen until it gets keyboard focus (top: -40px left its lower edge peeking out) */
 .skip-link {
   position: absolute;
-  top: -40px;
+  top: 0;
   left: 0;
   background: var(--color-primary);
   color: white;
   padding: var(--space-md);
-  z-index: 100;
+  z-index: 1001;
+  transform: translateY(-100%);
 }
 
 .skip-link:focus {
-  top: 0;
+  transform: none;
 }

@@ -8,11 +8,12 @@ This covers the commit `security: send CSP and Permissions-Policy as HTTP header
 |---|---|---|
 | `Content-Security-Policy` | none (only a `<meta>` tag, where `frame-ancestors` is ignored) | sent as a header, with `frame-ancestors 'none'` and `script-src 'self'` (no `'unsafe-inline'`, no Umami) |
 | `Permissions-Policy` | none | `camera=(), microphone=(), geolocation=(), payment=(), usb=()` |
-| `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, HSTS, `X-XSS-Protection` | sent | unchanged |
+| `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, HSTS | sent | unchanged |
+| `X-XSS-Protection` | `1; mode=block` | removed (deprecated, ignored by current browsers, the CSP covers it) |
 | `<meta http-equiv>` security tags | 6 tags in `index.html` | removed (the headers replace them) |
 | `/.well-known/security.txt` | `Expires: 2026-01-19` (expired), obfuscated mailto | `Expires: 2027-11-18`, valid `mailto:lioz.akirav@gmail.com` |
 
-The CSP is in `customHttp.yml`, which Amplify reads from the repo root at build time. `dev-server.py` now sends the same headers, so a local run enforces the same policy. It was tested that way: zero console errors on `/` and no CSP violations on the 404 page.
+The CSP is in `customHttp.yml`, which Amplify reads from the repo root at build time. `dev-server.py` now sends the same headers, so a local run enforces the same policy. It was tested that way: zero console errors on `/`, no CSP violations on the 404 page, and one real contact-form submit (fetch POST to `https://formspree.io/f/mdkkppjw`, HTTP 200, no violations).
 
 ## Before merging
 
