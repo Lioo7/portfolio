@@ -890,9 +890,12 @@ textarea {
   color: white;
   padding: var(--space-md);
   z-index: 1001;
+  /* The height is fractional, so the transform alone leaves a 1px line on screen */
   transform: translateY(-100%);
+  clip-path: inset(50%);
 }
 
 .skip-link:focus {
   transform: none;
+  clip-path: none;
 }

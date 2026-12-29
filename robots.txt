@@ -3,8 +3,6 @@ User-agent: *
 Allow: /$
 Allow: /index.html
 Allow: /public/images/
-Disallow: /src/
-Disallow: /public/assets/
 
 # Prevent archiving
 User-agent: ia_archiver

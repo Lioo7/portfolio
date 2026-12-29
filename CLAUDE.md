@@ -2,7 +2,7 @@
 
 ## Purpose and facts
 - lioz.dev is linked from Lioz's CV and must never contradict it.
-- Source of truth for facts: `~/Documents/projects/job-search/cv.md` and `article-digest.md` (current CV tag: `base-v1.4`). Never-claim list: `modes/_custom.md` and `config/cv-facts.json` in the same repo.
+- Source of truth for facts: `~/Documents/projects/job-search/cv.md` and `article-digest.md` (current CV tag: `base-v1.7`). Never-claim list: `modes/_custom.md` and `config/cv-facts.json` in the same repo.
 - Read them before changing any factual text. Never invent anything. If a fact can't be sourced, leave an `<!-- [ASK LIOZ] … -->` comment instead of guessing.
 - Treat job-search as read-only from this repo.
 - Site-specific rules from the CV:
@@ -32,4 +32,4 @@
 
 ## Style (same rules as the CV)
 - No em dashes, no semicolons in bullets, and none of: spearheaded, leveraged, orchestrated, honed, streamlined.
-- Specific numbers from the sources ("84 surveys", "206 tests"), no adjectives in place of facts, Latin-only project names.
+- Specific numbers from the sources ("84 surveys", "over 230 tests"), no adjectives in place of facts, Latin-only project names.
