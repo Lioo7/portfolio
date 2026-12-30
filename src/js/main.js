@@ -59,6 +59,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-link');
 
+  const hero = document.querySelector('.hero');
+  let currentSection = null;
+  let heroVisible = Boolean(hero);
+
+  const updateActiveLink = () => {
+    navLinks.forEach(link => {
+      link.classList.toggle('active', !heroVisible && link.getAttribute('href') === `#${currentSection}`);
+    });
+  };
+
   const observerOptions = {
     root: null,
     rootMargin: '-20% 0px -60% 0px',
@@ -67,21 +77,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const observerCallback = (entries) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        // Remove active class from all links
-        navLinks.forEach(link => link.classList.remove('active'));
-        
-        // Add active class to corresponding link
-        const activeLink = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
-        if (activeLink) {
-          activeLink.classList.add('active');
-        }
-      }
+      if (entry.isIntersecting) currentSection = entry.target.id;
     });
+    updateActiveLink();
   };
 
   const observer = new IntersectionObserver(observerCallback, observerOptions);
   sections.forEach(section => observer.observe(section));
+
+  // No link is highlighted while the hero is on screen. The top 81px don't count: the fixed nav
+  // covers them, and scroll-padding-top (80px) leaves that much hero after a jump to Experience
+  if (hero) {
+    new IntersectionObserver((entries) => {
+      heroVisible = entries[entries.length - 1].isIntersecting;
+      updateActiveLink();
+    }, { rootMargin: '-81px 0px 0px 0px' }).observe(hero);
+  }
 
   // Handle nav background on scroll
   const updateNavBackground = () => {

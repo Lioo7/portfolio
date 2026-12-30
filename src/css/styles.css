@@ -779,6 +779,11 @@ textarea {
     white-space: nowrap;
   }
 
+  /* Main button on its own row, the two secondary ones side by side */
+  .hero-cta .button-primary {
+    flex-basis: 100%;
+  }
+
   .hero-icons {
     flex-basis: 100%;
     justify-content: center;
