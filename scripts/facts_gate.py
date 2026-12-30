@@ -43,7 +43,7 @@ allowed = {r"\breact\b": "voting system", r"\baws\b": "", r"next\.js": "per-ip r
 for pat, ctx in allowed.items():
     for m in re.finditer(pat, text):
         window = text[max(0, m.start() - 200): m.end() + 40]
-        ok = ("aws certified cloud practitioner" in window) if pat == r"\baws\b" else (ctx in window)
+        ok = ("aws cloud practitioner essentials (course" in window) if pat == r"\baws\b" else (ctx in window)
         if not ok:
             print(f"FAIL {pat} outside its allowed context: ...{window}...")
             fail = True

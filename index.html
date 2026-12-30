@@ -13,8 +13,13 @@
     <meta property="og:title" content="Lioz Akirav | Software Engineer">
     <meta property="og:description" content="Python backend engineer who designs, builds, tests and runs data-heavy systems end to end, from the SQL schema to the API and UI.">
     <meta property="og:url" content="https://www.lioz.dev/">
-    <meta property="og:image" content="https://www.lioz.dev/public/images/profile.png">
+    <meta property="og:image" content="https://www.lioz.dev/public/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Lioz Akirav, Software Engineer">
     <meta property="og:site_name" content="Lioz Akirav">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://www.lioz.dev/">
 
     <!-- Security headers (CSP, Permissions-Policy, frame-ancestors, etc.) are sent as HTTP headers from customHttp.yml -->
 
@@ -88,7 +93,7 @@
             </div>
         </nav>
 
-        <!-- Content synced with CV base-v1.7 (job-search: cv.md, article-digest.md). Never-claim rules: job-search/modes/_custom.md -->
+        <!-- Content synced with CV base-v1.10 (job-search: cv.md, article-digest.md). Never-claim rules: job-search/modes/_custom.md -->
         <div class="hero-content">
             <img
                 class="hero-photo"
@@ -173,8 +178,8 @@
             <div class="container">
                 <h2 class="section-title">Featured Projects</h2>
                 <div class="projects-grid">
-                    <!-- Mi Im Mi -->
-                    <article class="project-card">
+                    <!-- Mi Im Mi: featured, full width -->
+                    <article class="project-card project-card-featured">
                         <div class="project-content">
                             <h3 class="project-title">Mi Im Mi (Who's With Whom)</h3>
                             <p class="project-meta">2026 · Open source</p>
@@ -204,6 +209,15 @@
                                 </a>
                             </div>
                         </div>
+                        <div class="project-media">
+                            <img src="/public/images/mi-im-mi-640.webp"
+                                 srcset="/public/images/mi-im-mi-640.webp 640w, /public/images/mi-im-mi-1168.webp 1168w"
+                                 sizes="(max-width: 900px) 100vw, 584px"
+                                 alt="Mi Im Mi results page: eight topics color-coded by how far apart the coalition members are, with the main clashes listed below"
+                                 width="1168"
+                                 height="1398"
+                                 loading="lazy">
+                        </div>
                     </article>
 
                     <!-- etf-quality-screen -->
@@ -214,17 +228,19 @@
                             <p class="project-description">
                                 Python CLI for my own stock screening (Rule of 40, PEG, P/S and SBC filters). Pluggable yfinance / FMP / mock data providers, screening logic kept separate from network IO, and over 800 pytest tests. Missing data is reported, never invented.
                             </p>
-                            <div class="project-tech">
-                                <span class="tech-tag">Python</span>
-                                <span class="tech-tag">pytest</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://github.com/Lioo7/etf-quality-screen"
-                                   class="button button-outline"
-                                   target="_blank"
-                                   rel="noopener">
-                                    View code
-                                </a>
+                            <div class="project-footer">
+                                <div class="project-tech">
+                                    <span class="tech-tag">Python</span>
+                                    <span class="tech-tag">pytest</span>
+                                </div>
+                                <div class="project-links">
+                                    <a href="https://github.com/Lioo7/etf-quality-screen"
+                                       class="button button-outline"
+                                       target="_blank"
+                                       rel="noopener">
+                                        View code
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </article>
@@ -267,7 +283,7 @@
                 <h2 class="section-title">Education &amp; more</h2>
                 <dl class="skills-lines">
                     <div><dt>Education</dt><dd>B.Sc. Computer Science &amp; Mathematics, Ariel University (2020 – 2023), GPA 85.26</dd></div>
-                    <div><dt>Certification</dt><dd>AWS Certified Cloud Practitioner (Dec 2023)</dd></div>
+                    <div><dt>Course</dt><dd>AWS Cloud Practitioner Essentials (course, Dec 2023)</dd></div>
                     <div><dt>Service</dt><dd>Accepted to IDF Unit 8200 (2013) · National Service volunteer, Lady Davis Amal High School (2014 – 2016)</dd></div>
                     <div><dt>Languages</dt><dd>Hebrew (native), English (proficient)</dd></div>
                     <div><dt>Writing &amp; media</dt><dd>Football analytics writer (hazavit.co.il, <a href="https://medium.com/@lioz.akirav/the-pep-effect-leadership-lessons-from-a-top-football-manager-fa2326d2d8b1" target="_blank" rel="noopener">Medium</a>) and Maccabi Tel Aviv analysis podcast co-host, interviewing coaches and players, in English with foreign staff</dd></div>
@@ -283,6 +299,9 @@
                         <p class="contact-lead">Open to Python backend and AI application roles in central Israel.</p>
                         <div class="social-links">
                             <a href="mailto:lioz.akirav@gmail.com" class="social-link">
+                                <svg width="24" height="24" viewBox="2 2 20 20" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+                                </svg>
                                 lioz.akirav@gmail.com
                             </a>
                             <a href="https://www.linkedin.com/in/lioz-akirav" 

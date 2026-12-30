@@ -2,12 +2,12 @@
 
 ## Purpose and facts
 - lioz.dev is linked from Lioz's CV and must never contradict it.
-- Source of truth for facts: `~/Documents/projects/job-search/cv.md` and `article-digest.md` (current CV tag: `base-v1.7`). Never-claim list: `modes/_custom.md` and `config/cv-facts.json` in the same repo.
+- Source of truth for facts: `~/Documents/projects/job-search/cv.md` and `article-digest.md` (current CV tag: `base-v1.10`). Never-claim list: `modes/_custom.md` and `config/cv-facts.json` in the same repo.
 - Read them before changing any factual text. Never invent anything. If a fact can't be sourced, leave an `<!-- [ASK LIOZ] … -->` comment instead of guessing.
 - Treat job-search as read-only from this repo.
 - Site-specific rules from the CV:
   - Ariel is "2024 – 2026" (years only, never "Present").
-  - No React, AWS or Next.js as skills (React only in the voting-system bullet, AWS only in the cert line, Next.js only in the Shakelach tags).
+  - No React, AWS or Next.js as skills (React only in the voting-system bullet, AWS only in the course line, never as a certification, Next.js only in the Shakelach tags).
   - No link to Shakelach (private repo), budget-survey or the live survey site.
   - The voting system stays unnamed.
   - The service line is used verbatim.

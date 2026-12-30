@@ -319,7 +319,7 @@ a:hover {
 .timeline-item::before {
   content: '';
   position: absolute;
-  left: -6px;
+  left: calc(-6px - var(--space-xl)); /* back over .timeline's padding, onto the line */
   top: 0;
   width: 14px;
   height: 14px;
@@ -337,7 +337,7 @@ a:hover {
 /* Projects Grid */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: 1fr 1fr;
   gap: var(--space-xl);
 }
 
@@ -355,6 +355,28 @@ a:hover {
 .project-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-lg);
+}
+
+/* Featured project: full-width card, text left, screenshot right */
+.project-card-featured {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* The text sets the card height. The screenshot fills it and is cropped at the bottom */
+.project-media {
+  position: relative;
+  border-left: 1px solid var(--color-border);
+}
+
+.project-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
 }
 
 .project-content {
@@ -385,7 +407,6 @@ a:hover {
 
 .project-description {
   color: var(--color-text-light);
-  margin-bottom: var(--space-lg);
   line-height: 1.6;
   font-size: 0.95rem;
 }
@@ -428,12 +449,34 @@ a:hover {
   border-radius: var(--radius-full);
   font-size: 0.875rem;
   font-weight: 500;
-  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.tech-tag:hover {
-  background: var(--color-primary-light);
-  color: white;
+/* Tags and link on one row, so cards with and without a link end up about the same height */
+.project-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-top: auto;
+  padding-top: var(--space-lg);
+}
+
+.project-footer .project-tech {
+  margin: 0;
+}
+
+.project-footer .project-links {
+  padding-top: 0;
+}
+
+.project-footer .button-outline {
+  padding: var(--space-sm) var(--space-md);
+}
+
+/* No link after the tags (Shakelach): don't leave their margin at the card bottom */
+.project-tech:last-child {
+  margin-bottom: 0;
 }
 
 /* Project Links */
@@ -556,7 +599,6 @@ textarea {
 
 input:focus,
 textarea:focus {
-  outline: none;
   border-color: var(--color-primary);
   box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
 }
@@ -646,6 +688,19 @@ textarea {
 }
 
 /* Responsive Design */
+/* Featured project: screenshot below the text when half a card is too narrow */
+@media (max-width: 900px) {
+  .project-card-featured {
+    grid-template-columns: 1fr;
+  }
+
+  .project-media {
+    aspect-ratio: 4 / 3;
+    border-left: none;
+    border-top: 1px solid var(--color-border);
+  }
+}
+
 @media (max-width: 768px) {
   :root {
     --space-2xl: 2rem;
@@ -752,6 +807,15 @@ textarea {
 
   .project-tech {
     justify-content: center;
+  }
+
+  /* Tags, then a full-width button, like the featured card */
+  .project-footer > * {
+    flex: 1 1 100%;
+  }
+
+  .project-footer .button-outline {
+    padding: var(--space-md);
   }
 
   /* Contact Section */
@@ -898,4 +962,30 @@ textarea {
 .skip-link:focus {
   transform: none;
   clip-path: none;
+}
+
+/* Keyboard focus ring */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* The skip link is purple and sits in the corner, so its ring goes inside, in white */
+.skip-link:focus-visible {
+  outline-color: white;
+  outline-offset: -6px;
+}
+
+/* Visitors who ask for less motion get no animations, transitions or smooth scrolling */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .project-card:hover {
+    transform: none;
+  }
 }

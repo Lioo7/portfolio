@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setMenuOpen(false);
         
         targetElement.scrollIntoView({
-          behavior: 'smooth',
+          behavior: 'auto', // CSS scroll-behavior decides, so prefers-reduced-motion is respected
           block: 'start'
         });
       }
